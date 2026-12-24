@@ -31,6 +31,7 @@ const ASSET_MAP: Record<string, string> = {
   'ZEC': 'XZEC',   // Zcash
   'REP': 'XREP',   // Augur
   'MLN': 'XMLN',   // Melon
+  'XNO': 'NANO',   // Nano: Kraken keeps the pre-rename code
 
   // Fiat currencies with Z prefix (these NEED transformation)
   'USD': 'ZUSD',

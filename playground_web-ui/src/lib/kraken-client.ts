@@ -41,7 +41,10 @@ export class KrakenClient {
    * This allows accurate conversion from wsname (e.g., "BTC/USD") to API key (e.g., "XXBTZUSD")
    */
   setPairMapping(mapping: Map<string, string>) {
-    this.pairMapping = mapping;
+    this.pairMapping = new Map(mapping);
+    for (const [wsname, pairKey] of mapping) {
+      this.pairMapping.set(normalizePair(wsname), pairKey);
+    }
   }
 
   /**
