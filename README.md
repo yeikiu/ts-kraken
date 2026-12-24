@@ -337,6 +337,7 @@ Monitor balances, open orders, and trade history with strongly-typed responses.
 ## 🙏 Acknowledgments
 
 - [@trasherdk](https://github.com/trasherdk) - Contributor
+- [@dhyabi2](https://github.com/dhyabi2) - Contributor
 - [Kraken Exchange](https://kraken.com) - API documentation and support
 - All contributors and users of this library
 
@@ -344,7 +345,7 @@ Monitor balances, open orders, and trade history with strongly-typed responses.
 
 ## 📄 License
 
-MIT License - see [LICENSE](LICENSE) file for details
+CC0 1.0 Universal - see [LICENSE](LICENSE) file for details
 
 ---
 
