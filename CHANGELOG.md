@@ -2,6 +2,13 @@
 
 > All major changes will be added to this file top-to-bottom
 
+- ### v6.0.4
+
+    - #### hotfix:
+        - Playground: `XNO` pairs (Nano) now resolve to Kraken's legacy `NANO` code, so `XNO/USD` and `XNO/EUR` work ([#28](https://github.com/yeikiu/ts-kraken/issues/28), by [@dhyabi2](https://github.com/dhyabi2)).
+        - Playground: dash-separated pairs such as `ADA-USD` now resolve too.
+        - No runtime or type changes in the published package.
+
 - ### v6.0.3
 
     - #### hotfix:
