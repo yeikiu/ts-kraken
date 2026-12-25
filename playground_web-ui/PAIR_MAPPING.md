@@ -22,6 +22,9 @@ Kraken uses prefixes to distinguish between asset types:
 - **XMR** → **XXMR**
 - **DOGE/XDG** → **XXDG**
 
+### Renamed Assets - Kraken Keeps the Old Code
+- **XNO** → **NANO** (Nano; Kraken still lists it as `NANO`, so `XNO/USD` is sent as `NANOUSD`)
+
 ### Z Prefix - Fiat Currencies
 - **USD** → **ZUSD**
 - **EUR** → **ZEUR**
@@ -83,6 +86,7 @@ The `KrakenClient` class uses a **3-tier priority system**:
 - If pair not found in API mapping, applies legacy transformations
 - BTC → XXBT, USD → ZUSD, EUR → ZEUR, etc.
 - Only applies to assets explicitly defined in `ASSET_MAP`
+- The mapping is also indexed by each wsname's normalized form, so `XNO/USD` → `NANO/ZUSD` still finds the API key `NANOUSD`, which carries no Z prefix
 
 #### Priority 3: Format Conversion
 - Removes slash separator for API format
