@@ -21,6 +21,9 @@ Kraken uses prefixes to distinguish between asset types:
 - **XLM** → **XXLM**
 - **XMR** → **XXMR**
 - **DOGE/XDG** → **XXDG**
+- **ZEC** → **XZEC**
+- **REP** → **XREP**
+- **MLN** → **XMLN**
 
 ### Renamed Assets - Kraken Keeps the Old Code
 - **XNO** → **NANO** (Nano; Kraken still lists it as `NANO`, so `XNO/USD` is sent as `NANOUSD`)
@@ -185,8 +188,8 @@ await client.privateRest('AddOrder', {
 
 ```typescript
 // User enters: "KTA/USD" (modern asset)
-// KrakenClient automatically normalizes to: "KTAZUSD"
-// (Only USD gets Z prefix, KTA stays as-is)
+// KrakenClient sends Kraken's exact API key: "KTAUSD"
+// (Found in the AssetPairs mapping; "KTAZUSD" would be rejected)
 await client.privateRest('AddOrder', {
   pair: 'KTA/USD',
   type: 'buy',
@@ -308,12 +311,12 @@ const ASSET_MAP: Record<string, string> = {
 
 ## Testing
 
-You can test the normalization manually in the browser console:
+With the dev server running (`npm run dev`), you can test the normalization in the browser console:
 
 ```javascript
-// After the app loads
-import { assetPairsState } from './stores/app-state.svelte';
-assetPairsState.normalizePairForAPI('BTC/USD');  // Should return the API format
+const { normalizePair } = await import('/src/lib/utils/pair-normalizer.ts');
+normalizePair('BTC/USD');  // → 'XXBT/ZUSD'
+normalizePair('XNO/USD');  // → 'NANO/ZUSD'
 ```
 
 ## References

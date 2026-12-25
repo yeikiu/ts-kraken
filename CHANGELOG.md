@@ -2,6 +2,13 @@
 
 > All major changes will be added to this file top-to-bottom
 
+- ### v6.0.5
+
+    - #### docs:
+        - Playground: `PAIR_MAPPING.md` now documents the `XNO` → `NANO` mapping and the normalized pair lookup ([#30](https://github.com/yeikiu/ts-kraken/pull/30), by [@dhyabi2](https://github.com/dhyabi2)).
+        - Playground: fixed the `KTA/USD` example, the list of X-prefixed assets and the console test in the same guide.
+        - No runtime or type changes in the published package.
+
 - ### v6.0.4
 
     - #### hotfix:
